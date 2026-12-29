@@ -1,0 +1,39 @@
+result	check	ours	expected
+PASSED	Table C.1: keywords read from cells = text lines of the table	214	214
+PASSED	Table C.1: same set of keywords both ways (no list printed here)	True	True
+PASSED	Table C.1: 'fuzzy c' and 'fuzzy logic' in one group (example of page 27 of the paper)	True	True
+PASSED	Table C.1: 'fuzzy c' and 'adaboost' in two groups	True	True
+Consider using the pymupdf_layout package for a greatly improved page layout analysis.
+PASSED	match: Deep Learning Frameworks (a keyword inside a longer skill name (phrase, not exact))	1 group(s)	1 group(s)
+PASSED	match: Robotics ('robot' is not a whole word of 'robotics' (phrase, not substring))	0 group(s)	0 group(s)
+PASSED	match: Naive Bayes Classifier (accent of 'naïve' in Table C.1)	1 group(s)	1 group(s)
+PASSED	match: Fuzzy Logic Controllers (plural and a longer name)	1 group(s)	1 group(s)
+PASSED	seed 1248, default: total by year	[2986, 3679, 4373, 5073, 5762, 6473, 7170]	[2986, 3679, 4373, 5073, 5762, 6473, 7170]
+PASSED	seed 1248, default: one_keyword by year	[600, 730, 841, 1039, 1096, 1268, 1398]	[600, 730, 841, 1039, 1096, 1268, 1398]
+PASSED	seed 1248, default: default by year	[279, 364, 419, 521, 548, 617, 709]	[279, 364, 419, 521, 548, 617, 709]
+PASSED	seed 1248, software_cap_none: total by year	[2986, 3679, 4373, 5073, 5762, 6473, 7170]	[2986, 3679, 4373, 5073, 5762, 6473, 7170]
+PASSED	seed 1248, software_cap_none: one_keyword by year	[600, 730, 841, 1039, 1096, 1268, 1398]	[600, 730, 841, 1039, 1096, 1268, 1398]
+PASSED	seed 1248, software_cap_none: software_cap_none by year	[324, 406, 475, 597, 639, 712, 809]	[324, 406, 475, 597, 639, 712, 809]
+PASSED	seed 1248, two_distinct_false: total by year	[2986, 3679, 4373, 5073, 5762, 6473, 7170]	[2986, 3679, 4373, 5073, 5762, 6473, 7170]
+PASSED	seed 1248, two_distinct_false: one_keyword by year	[600, 730, 841, 1039, 1096, 1268, 1398]	[600, 730, 841, 1039, 1096, 1268, 1398]
+PASSED	seed 1248, two_distinct_false: two_distinct_false by year	[312, 407, 467, 569, 600, 669, 770]	[312, 407, 467, 569, 600, 669, 770]
+PASSED	seed 7, default: total by year	[2989, 3676, 4380, 5076, 5766, 6476, 7160]	[2989, 3676, 4380, 5076, 5766, 6476, 7160]
+PASSED	seed 7, default: one_keyword by year	[618, 743, 859, 1054, 1172, 1312, 1441]	[618, 743, 859, 1054, 1172, 1312, 1441]
+PASSED	seed 7, default: default by year	[305, 374, 404, 526, 603, 676, 713]	[305, 374, 404, 526, 603, 676, 713]
+PASSED	seed 7, software_cap_none: total by year	[2989, 3676, 4380, 5076, 5766, 6476, 7160]	[2989, 3676, 4380, 5076, 5766, 6476, 7160]
+PASSED	seed 7, software_cap_none: one_keyword by year	[618, 743, 859, 1054, 1172, 1312, 1441]	[618, 743, 859, 1054, 1172, 1312, 1441]
+PASSED	seed 7, software_cap_none: software_cap_none by year	[353, 432, 465, 597, 690, 770, 825]	[353, 432, 465, 597, 690, 770, 825]
+PASSED	seed 7, two_distinct_false: total by year	[2989, 3676, 4380, 5076, 5766, 6476, 7160]	[2989, 3676, 4380, 5076, 5766, 6476, 7160]
+PASSED	seed 7, two_distinct_false: one_keyword by year	[618, 743, 859, 1054, 1172, 1312, 1441]	[618, 743, 859, 1054, 1172, 1312, 1441]
+PASSED	seed 7, two_distinct_false: two_distinct_false by year	[336, 411, 455, 580, 663, 737, 790]	[336, 411, 455, 580, 663, 737, 790]
+PASSED	P1 rule weakened to one keyword: caught by the checks	True	True
+PASSED	P2 software cap removed: caught by the checks	True	True
+PASSED	P3 parentheses kept: caught by the checks	True	True
+PASSED	P4 repeated postings counted twice: caught by the checks	True	True
+PASSED	P5 spelling rule off: caught by the checks	True	True
+PASSED	P6 stand-alone abbreviations not expanded: caught by the checks	True	True
+PASSED	P7 substring match in place of whole words: caught by the checks	True	True
+PASSED	P8 exact match in place of a phrase: caught by the checks	True	True
+PASSED	P9 accents kept: caught by the checks	True	True
+PASSED	stop on a missing column	True	True
+PASSED	stop on a missing PDF	True	True

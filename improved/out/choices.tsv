@@ -1,0 +1,16 @@
+choice	switch in code/settings.json	default	alternative	place in the paper
+Groups of keywords	groups_from	one group per cell of Table C.1 of Baruffaldi et al. (2020)	each_keyword	page 27 ("grouped based on expert opinion", example "fuzzy c" and "fuzzy logic"); endnote 2 ("neural networks" and "convolutional neural networks" one keyword); footnote 17; note under Baruffaldi Table C.1
+At most one software keyword among the two	software_cap	1	null (two software groups suffice)	pages 16-17 ("only one of which may be a software-related skill"); page 27 ("may or may not be software-related")
+Two keywords from two different skills	two_distinct_skills	true	false (one skill name with keywords of two groups suffices)	pages 16-17 ("two AI-related skills"); page 27 ("two keywords")
+How a keyword matches a skill name	match	whole-word phrase inside the cleaned name	exact	page 26 ("searching algorithm"); not stated; page 26 names "robotics" and "Bayes" as keywords, which Table C.1 does not hold
+British and American spelling	spelling	one form on both sides (-isation/-ization, -ise/-ize, -yse/-yze, -elling/-eling, -our/-or, -tre/-ter); accents dropped	off	page 26
+Lemmatisation	lemma_plural	plural endings dropped on both sides	off	page 26 and footnote 19
+Abbreviations	abbreviations_from_data	pairs found in the data, plus the optional user file (Table A.3)	off	Annex page 61; Table A.3 page 59
+Text in parentheses	drop_parentheses	dropped (also the vendor's "(Machine Learning)")	kept	page 22; Annex page 61
+Keywords in italics in Table C.1	italic_keywords	keep	drop	note under Baruffaldi Table C.1 (italics restrict only the patent search)
+Repeated posting ids	duplicate_ids	counted once, number printed	stop	not stated in the paper
+Skill rows without a posting	orphan_skill_rows	dropped and counted (among skill rows that hold a keyword)	none	not stated in the paper
+Years	years	2012 to 2018, year of the posting date; postings without a valid date dropped and counted	any range	page 17 ("2012-18")
+Country	(the inputs folder)	one country per run	none	Table A.1 is by country
+Weights	none	no weights	none	page 20 ("no weighting scheme is applied")
+Software list and the six added keywords	extra_keywords	user's file; without it, Table C.1 only	none	page 26 and footnote 18

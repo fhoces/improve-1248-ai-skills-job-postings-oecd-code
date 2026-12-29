@@ -1,0 +1,90 @@
+FROZEN NOTE, study 1248, "Demand for AI skills in jobs: Evidence from online job postings"
+(M. Squicciarini and H. Nachtigall, OECD Science, Technology and Industry Working Paper 2021/03, https://doi.org/10.1787/3ed32d94-en).
+Clock (date, as printed): Mon Dec 28 15:46:35 PST 2026. Written before any code was written or run.
+
+WHAT THIS BUILD IS
+Route 3 of the round note of 28 December: code alone, written from the paper. The job postings are sold by Burning Glass
+Technologies (now Lightcast), so the code can run only on made-up files here. Made-up data never give a number of the paper,
+and nothing below is compared with the paper's numbers. Level sought: 4, mark "our code, never run on the authors' data".
+Search for materials published since the score (28 Dec 2026): gh search repos (two queries: the title; "Squicciarini AI job
+postings"): nothing. tools/datacite_search.py on the row: 0 candidates (log/datacite.tsv). The intake of 22 Dec covered
+Zenodo, OSF, Hugging Face, RePEc and two web searches: nothing. No package of the authors.
+
+THE GATE
+The step that decides which postings count is described: "an 'AI-related job' is defined as a job advert containing at least
+two keywords, belonging to two different groups, with one of them that may or may not be software-related" (page 27) and
+"at least two AI-related skills belonging to different concepts or methodologies, only one of which may be a software-related
+skill" (pages 16 and 17). Footnote 17 sends the reader to Baruffaldi et al. (2020) for the keywords. That paper (OECD STI WP
+2020/05, https://doi.org/10.1787/5f65ff7e-en, PDF sha256 1d4d995d379eaeb62a2fbe97027c096474451cd7bbb2895c241e6c904d35ab26)
+prints the keywords in Annex Table C.1 (pages 66 and 67) in cells, and its note says "only keywords belonging to different
+groups are considered". "fuzzy c" and "fuzzy logic", the example of a group on page 27 of 1248, share one cell. So the
+non-software keywords and their groups are printed in the cited source. Not printed: the list of AI software and repositories
+from UK BEIS and its groups. Footnote 18 names six added keywords without their groups.
+Found here, not known to the score: the score's flag says the lists and groups are not printed; the AI-keyword part is printed
+in the companion paper (my reading, which assumes 1248 used the cells of Table C.1 as its groups: page 27 says "grouped based on
+expert opinion" and gives the same example).
+
+MAIN NUMBER AND ITS PLACE (target for whoever runs the code on the vendor's data; not used here)
+US AI-related job postings in 2018: 149,809 (Table A.1, page 57; Table A.2 two-keyword column, page 58; Table 6.3 total).
+Same tables, for the same reader: US total postings 2018 29,102,073 (Table A.1); US postings with one keyword or more 2018
+731,009 (Table A.2). Match rule for such a run: within 4 percent, same direction.
+
+INPUTS
+1. Baruffaldi et al. (2020) PDF, the OECD file above (public, free). The code reads Table C.1 from it: keywords, one group per
+   cell, italics kept as a flag.
+2. extra_keywords.tsv, supplied by the user: keyword, group, software (0/1). For the BEIS software list and the six keywords of
+   footnote 18. Not held by the code. Without it the code runs with the Table C.1 keywords only and says so.
+3. Posting files of one country (postings/*.txt, tab-separated, one row per posting: job id, posting date) and skill files
+   (skills/*.txt, one row per posting and skill: job id, skill name), as the vendor delivers them (the layout of the build of row
+   349, "The demand for AI skills in the labor market", whose public repository is improve-349-demand-ai-skills-code). Column
+   names set in code/settings.json.
+4. abbreviations.tsv, optional, supplied by the user: abbreviation, full expression (Table A.3 of 1248, page 59, the manual part).
+
+STEPS
+a. Skill names cleaned (Annex, page 61; page 21 and 22): Unicode normal form, lower case after the abbreviation step; an
+   abbreviation is a run of two or more capital letters; "Full Expression (ABBR)" in the data defines ABBR; a stand-alone ABBR
+   token is replaced by its full expression; the text in parentheses is then dropped (this also drops "(Machine Learning)" added
+   by the vendor, page 22, and "(software)"); punctuation and special characters become spaces; repeated spaces collapse.
+   Skill duplicates within a posting dropped after cleaning (page 22).
+b. Keywords and cleaned skill names both pass through the same spelling and lemma rules (page 26: "lemmatised", British and
+   American spelling).
+c. A cleaned skill matches a keyword when the keyword appears in it as a whole-word phrase.
+d. A posting is AI-related when it holds two different skills matched to two different groups, and not both groups are software.
+e. Counts by year of the posting date: total postings, postings with one AI keyword or more (Table A.2, second column), AI-related
+   postings (Table A.1 and A.2). No weights (page 20).
+
+CHOICES THE PAPER LEAVES OPEN (switch = default; why)
+ 1 groups_from = "c1_cells": one group per cell of Baruffaldi Table C.1 (note under that table; example of page 27).
+ 2 software_cap = 1: at most one of the two qualifying keywords is software (pages 16 and 17, "only one of which may be a
+   software-related skill"). Alternative "none" for the page 27 wording read loosely.
+ 3 two_distinct_skills = true: the two keywords must come from two different skills of the posting (pages 16 and 17, "two
+   AI-related skills"). Alternative false: two keywords of two groups inside one skill name suffice (page 27, "two keywords").
+ 4 match = "phrase" (whole-word phrase inside the skill name; page 26, "searching algorithm"). Alternative "exact".
+ 5 spelling = true: "isation/ization", "ise/ize", "yse/yze", "lling/ling", "lled/led" made one form on both sides (page 26).
+ 6 lemma_plural = true: a final "s" dropped from words of more than three letters, not after "ss", "us", "is" (page 26 and
+   footnote 19). Both sides.
+ 7 abbreviations = "data" (pairs found in the data, Annex page 61) plus the optional user file.
+ 8 drop_parentheses = true (page 22 and Annex page 61).
+ 9 italic_keywords = "keep": the italics of Table C.1 restrict only the patent search (note under Table C.1).
+10 duplicate_ids = "once": a posting id repeated in the posting files counts once, and the number is printed. The paper states no
+   rule on duplicate postings.
+11 year = calendar year of the posting date in the posting file; postings without a valid date dropped and counted.
+12 skill rows whose job id is not in the posting files are dropped and counted.
+13 one country per run: the folder given holds one country's files (Table A.1 is by country).
+14 extra keywords from the user's file: a group named there; software flag from there. Default when the file is missing: none.
+
+TESTS THAT MUST FAIL (planted errors, each in a copy of the code)
+ P1 rule weakened to one keyword: the AI count must move away from the planted truth.
+ P2 software cap removed.
+ P3 parentheses kept (the vendor's "(Machine Learning)" then counts as a second group).
+ P4 repeated posting ids counted twice in the total.
+ P5 spelling rule off (American "optimization" no longer matches "optimisation").
+ P6 stand-alone abbreviations not expanded.
+Tests that must pass: every count by year equals the truth the generator writes, under the default and under switches 2 and 3;
+the reader of Table C.1 returns as many keywords as the text lines of the table and puts "fuzzy c" and "fuzzy logic" in one group.
+
+WHAT I HAD SEEN OF THE RESULT
+Tables A.1 and A.2 of 1248 (the printed counts), the triage page, Table C.1 page 66 of Baruffaldi et al. rendered. No result of
+this code exists yet.
+Mon Dec 28 15:52:54 PST 2026: orphan rule as built counts only skill rows that hold a keyword (two-pass reading for memory); frozen choice 12 said all skill rows. Added after the note, not a change of result.
+Mon Dec 28 15:52:59 PST 2026: as built, the spelling rule also makes -our/-or and -tre/-ter one form (words over four letters), and the plural rule runs before the spelling rule (bug found on made-up files, log/build-notes.txt). Added after the note.

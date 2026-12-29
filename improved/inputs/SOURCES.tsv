@@ -1,0 +1,5 @@
+file	public_address	date	sha256
+baruffaldi2020.pdf	https://www.oecd.org/content/dam/oecd/en/publications/reports/2020/05/identifying-and-measuring-developments-in-artificial-intelligence_2c42d445/5f65ff7e-en.pdf (DOI https://doi.org/10.1787/5f65ff7e-en)	2026-12-23 (saved through a browser; the OECD site refuses scripts)	1d4d995d379eaeb62a2fbe97027c096474451cd7bbb2895c241e6c904d35ab26
+postings/, skills/	none: Burning Glass Technologies (now Lightcast) job postings, sold under licence; the paper used the delivery of February 2019	not obtained	
+extra_keywords.tsv	none: UK BEIS list of AI software and repositories (not printed) and the six keywords of footnote 18 of the paper (printed, groups not printed); supplied by the user	not obtained	
+abbreviations.tsv	optional: Table A.3 of the paper (page 59), typed by the user	not obtained	
